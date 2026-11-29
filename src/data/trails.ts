@@ -43,6 +43,10 @@ export type Trail = {
   name: string;
   /** Portuguese name; leave out to use the English one. Start and end are translated through placesPt below. */
   namePt?: string;
+  /** Short text shown under the photo in the full-screen viewer; leave out for none. */
+  description?: string;
+  /** Portuguese description; leave out to use the English one. */
+  descriptionPt?: string;
   /** Leave out until known; the card shows "—". */
   start?: string;
   /** Where the trail ends; leave out for a circular trail. */
@@ -106,6 +110,8 @@ const allTrails: Trail[] = [
     end: "Campanhã metro station",
     landmarks: [],
     position: CAROLINA_MICHAELIS,
+    descriptionPt:
+      "Um caminho sobre diferentes colinas do Porto, monte Pedral, Cativo, Lapa, Tadeu e Bela Vista. ",
   },
   {
     id: "hillside-of-valbom",
@@ -116,6 +122,8 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: CAMPANHA,
+    descriptionPt:
+      "Um caminho pela encosta de Valbom, passando por bairros e uma capela de pescadores, caminhos entre quintas e um cenário que parece apocaliptico, terminando com uma vista sobre o Douro na igreja de valbom. ",
   },
   {
     id: "former-line-of-alfandega",
@@ -126,6 +134,8 @@ const allTrails: Trail[] = [
     end: "Campanhã metro station",
     landmarks: [],
     position: HEROISMO,
+    descriptionPt:
+      "Um caminho pelo antigo ramal da Alfândega, bairro de Nova Sintra e o parque das Aguas do Porto, com uma vistita sobre a entrada da ponte de D. Maria Pia. ",
   },
   {
     id: "leca-river-missing-trail",
@@ -137,6 +147,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: ESPOSADE,
     outer: true,
+    descriptionPt:
+      "Ainda existe um caminho ao lado do rio Leca que ainda nao foi convertido em ciclovia, mas é possivel caminhar por ele em forma de trilho, com umas ruinas pintadas, um castro antigo, uma ponte desaparecida e com vista para o Porto de Leixoes ",
   },
   {
     id: "rio-febros-trail",
@@ -148,6 +160,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: SAO_BENTO,
     outer: true,
+    descriptionPt:
+      "Um caminho pelo rio Febros que e um afluente do rio Douro e antes das barragens o Douro entrava no vale, aqui passamos por uma zona de quintas, moinhos e casas clandestias nas escostas do rio, terminando em Avintes, no parque Biológico de Gaia ",
   },
   {
     id: "azevedo-yellow-walk",
@@ -158,6 +172,8 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: CAMPANHA,
+    descriptionPt:
+      "Azevedo e um dos lugares esquecidos do Porto que esta a ser revitalizado com um passeio amarelo. Comecamos por explorar o Monte da bela com vista para o Douro, entramos na quinta de bonjoia e depois seguimos o rio Tinto ate ao Freixo, dai exploramos o caminho amarelo de Azevedo e voltamos pelo parque Oriental.",
   },
   {
     id: "azevedo-old-paths",
@@ -168,6 +184,8 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: CAMPANHA,
+    descriptionPt:
+      "Comecamos por usar os caminhos entre quintas da Quinta da Revolta e explorar outra zona de Azevedo, chegando ao lugar da Ponte do Gato atraves de uma floresta, voltamos pelo parque Oriental",
   },
   {
     id: "lipor-hill",
@@ -178,6 +196,8 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: PALMILHEIRA,
+    descriptionPt:
+      "Um caminho pelo monte da LIPOR, uma antiga lixeira enterrada e convertida num parque, com vista para 4 concelhos do Porto, e com um percurso ao lado do Rio Tinto e campos de milho.",
   },
   {
     id: "ecocaminho-da-maia",
@@ -187,6 +207,8 @@ const allTrails: Trail[] = [
     end: "Castêlo da Maia metro station",
     landmarks: [],
     position: PARQUE_MAIA,
+    descriptionPt:
+      "Antes de haver o metro da Maia, havia a antiga linha para Guimarães, que foi convertida num ecocaminho que termina no Castelo da Maia, com um desvio pela Quinta dos Conegos e uma parque do percurso do Rio Leça",
   },
   {
     id: "avioso-park",
@@ -197,6 +219,8 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: ISMAI,
+    descriptionPt:
+      "Da estacao do ISMAI e possivel chegar a pe ao parque do Avioso, atraves de um caminho que passa por quintas e casas antigas.",
   },
   {
     id: "fields-of-foz",
@@ -207,6 +231,8 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: PRACA_DO_IMPERIO,
+    descriptionPt:
+      "Em plena Foz existe um caminho de campos agriculas que ja teve um linha de Comboio e um monte que foi campo de batalha das guerras Liberais. Passamos por um tunel dessa antiga linha de comboio e na zona da Foz Velha.",
   },
   {
     id: "tgv-could-have-been",
@@ -217,6 +243,8 @@ const allTrails: Trail[] = [
     end: "Santo Ovídio metro station",
     landmarks: [],
     position: MANUEL_LEAO,
+    descriptionPt:
+      "Aqui exploramos a zona onde iria ser construido o TGV, uns campos cheios de hortas e algumas quintas. Tambem e possivel subir ao Monte da Virgem e ter uma vista fantastica sobre o Douro",
   },
   {
     id: "archeira-ribeira-and-the-woods",
@@ -227,6 +255,8 @@ const allTrails: Trail[] = [
     end: "Campanhã metro station",
     landmarks: [],
     position: GONDOMAR_SOUTO,
+    descriptionPt:
+      "Um caminho pela Ribeira da Archeira, com desvio para um bosques na zona e depois da chegada a Gramido, voltamos ao lado do rio Douro ate ao Porto",
   },
   {
     id: "mount-castro-and-river-torto",
@@ -237,6 +267,8 @@ const allTrails: Trail[] = [
     end: "STCP Gondomar (Souto)",
     landmarks: [],
     position: FANZERES,
+    descriptionPt:
+      "Aqui subimos ao Monte Castro, com uma vista fantastica sobre o Porto, e depois passamos pelos passadicos do Rio Torto, ate ao lugar de Tardinhade, acabando no Carvalhal de Fanzeres",
   },
   {
     id: "quebrantoes-paths",
@@ -247,6 +279,8 @@ const allTrails: Trail[] = [
     end: "Jardim do Morro metro station",
     landmarks: [],
     position: HEROISMO,
+    descriptionPt:
+      "Passamos no bairro de Quebrantões, e vamos a um descampado onde era a linha ate a ponte Maria Pia, exploramos construcoes abandonadas e descemos ate ao Rio. Na epoca das amoras, da para uma boa colheita",
   },
   {
     id: "romantic-path",
@@ -257,6 +291,8 @@ const allTrails: Trail[] = [
     end: "STCP 500",
     landmarks: [],
     position: BOAVISTA,
+    descriptionPt:
+      "Visitamos o caminho romantico do Porto, passando na Quinta da Macieira e na Casa Tait, entrando no zona antiga de Massarelos e caminhando em direcao ao Miradouro de Santa Catarina, onde se pode complementar com ida ao Jardim Botanico ou Parque da Pasteleira ",
   },
 
   // Limited access (listed with the urban trails, with a badge)
@@ -269,6 +305,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: MUSAS,
     limited: true,
+    descriptionPt:
+      "Um caminho pelas hortas do Musas, que apenas esta aberto alguns sabados e podera ter o futuro contado",
   },
   {
     id: "quinta-dos-salgueiros",
@@ -279,6 +317,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: QUINTA_SALGUEIROS,
     limited: true,
+    descriptionPt:
+      "Um caminho pela Quinta dos Salgueiros, que esta em obras para abrir totalmente ao publico",
   },
   {
     id: "villar-d-allen",
@@ -289,6 +329,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: VILLAR_D_ALLEN,
     limited: true,
+    descriptionPt:
+      "Um caminho pela Quinta de Villar d'Allen, onde ha visitas guiadas por marcacao previa",
   },
   {
     id: "biological-park",
@@ -300,6 +342,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: PARQUE_BIOLOGICO,
     limited: true,
+    descriptionPt:
+      "Um caminho pelo Parque Biológico de Gaia, um santuario cheio de passaros, animais e plantas, com entrada paga e horarios limitados",
   },
   {
     id: "leca-quinta-da-conceicao",
@@ -311,6 +355,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: QUINTA_CONCEICAO,
     limited: true,
+    descriptionPt:
+      "Um caminho pela Quinta da Conceição, em Leça e o Museu Quinta de Santiago, que tem horario de abertura",
   },
 
   // Outer trails (further out; shown with an "Outer trail" badge and a green pin)
@@ -324,6 +370,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: SERRA_DE_CANELAS,
     outer: true,
+    descriptionPt:
+      "Um caminho pela Serra de Canelas, passando um antigo caminho romano e vestigios de minas e um lago mineiro",
   },
   {
     id: "jancido-mills",
@@ -335,6 +383,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: MOINHOS_DE_JANCIDO,
     outer: true,
+    descriptionPt:
+      "Um caminho pelos Moinhos de Jancido, ao lado do Rio Sousa e uma central eletrica antiga",
   },
   {
     id: "alvura-park",
@@ -346,6 +396,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: ALVURA_PARK,
     outer: true,
+    descriptionPt:
+      "Um caminho pelo Parque da Alvura, uma zona do Rio Leca em expansao na zona da Maia",
   },
   {
     id: "north-of-river-leca",
@@ -357,6 +409,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: MONTE_XISTO,
     outer: true,
+    descriptionPt:
+      "Um caminho a norte do Rio Leça, um trilho natural ao lado do Rio, com um parque improvisado e passando uma ponte da linha de Leixoes",
   },
   {
     id: "sanatorio-valongo",
@@ -367,6 +421,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: SANATORIO_VALONGO,
     outer: true,
+    descriptionPt:
+      "Um caminho pelo Sanatório de Valongo, subindo a montanha com moinho de vento e uns baloicos com vistas bonitas",
   },
   {
     id: "trofa-riverside",
@@ -378,6 +434,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: TROFA_RIVERSIDE,
     outer: true,
+    descriptionPt:
+      "Um caminho pelo Rio Ave que tem passadicos, moinhos e o parque das Azenhas, voltando por uma estrada rural com campos de milho",
   },
   {
     id: "valongo-trails",
@@ -389,6 +447,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: VALONGO_STATION,
     outer: true,
+    descriptionPt:
+      "Um caminho por Valongo, chegando a Igreja de Santa Justa, passando por uma grande escadaria de madeira, ao lado de minas antigas e um miradouro para o Porto. Em alternativa pode-se fazer o percurso ao lado do Rio Ferreira ate a Aldeia de Couce com uma ponte levedica",
   },
   {
     id: "cete",
@@ -399,6 +459,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: CETE_STATION,
     outer: true,
+    descriptionPt:
+      "Um caminho pela aldeia de Cete, perto de um mosteiro antigo, misturando caminhos rurais com trilhos antigos ao lado de uma ribeira",
   },
   {
     id: "rio-uima",
@@ -410,6 +472,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: RIO_UIMA,
     outer: true,
+    descriptionPt:
+      "Um caminho pelo Rio Uíma, passando por passadicos, quintas e chegando as termas de Sao Jorge",
   },
   {
     id: "trofa-fervenca",
@@ -442,6 +506,8 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: ESMORIZ_STATION,
     outer: true,
+    descriptionPt:
+      "Um caminho pelos passadiços de Esmoriz a observar a Ria d Aveiro com uma ponte fantastica de madeira",
   },
   {
     id: "vizela-wooden-steps",
@@ -452,6 +518,8 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: VIZELA_STATION,
+    descriptionPt:
+      "Um caminho que comeca nas termas de Vizela, em passadicos de madeira pela zona rural que acabam numa queda de agua",
   },
   {
     id: "bioria",
@@ -462,6 +530,7 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: SALREU_STATION,
     outer: true,
+    descriptionPt: "Um caminho pela biodiversidade da Ria de Aveiro em Salreu",
   },
 ];
 
@@ -482,5 +551,9 @@ export function trailText(trail: Trail, lang: Lang) {
     name: lang === "pt" ? (trail.namePt ?? trail.name) : trail.name,
     start: place(trail.start),
     end: place(trail.end),
+    description:
+      lang === "pt"
+        ? (trail.descriptionPt ?? trail.description)
+        : trail.description,
   };
 }

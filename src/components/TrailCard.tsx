@@ -14,7 +14,7 @@ type Props = {
   onSelect: (id: string) => void;
 };
 
-function PhotoSlider({ photos, name }: { photos: string[]; name: string }) {
+function PhotoSlider({ photos, name, description }: { photos: string[]; name: string; description?: string }) {
   // Each page load starts on a random photo; the arrows still go through all of them in order.
   const [index, setIndex] = useState(() => Math.floor(Math.random() * photos.length));
   const [viewing, setViewing] = useState(false);
@@ -36,7 +36,14 @@ function PhotoSlider({ photos, name }: { photos: string[]; name: string }) {
         <img src={photos[index]} alt={t.photoAlt(name, index + 1, photos.length)} loading="lazy" />
       </button>
       {viewing && (
-        <PhotoViewer photos={photos} index={index} name={name} onStep={step} onClose={() => setViewing(false)} />
+        <PhotoViewer
+          photos={photos}
+          index={index}
+          name={name}
+          description={description}
+          onStep={step}
+          onClose={() => setViewing(false)}
+        />
       )}
       {photos.length > 1 && (
         <>
@@ -64,7 +71,7 @@ export function TrailCard({ trail, selected, onSelect }: Props) {
       className={selected ? 'trail-card selected' : 'trail-card'}
       style={trail.area ? ({ '--area': AREA_COLORS[trail.area] } as CSSProperties) : undefined}
     >
-      <PhotoSlider photos={photosFor(trail.id)} name={text.name} />
+      <PhotoSlider photos={photosFor(trail.id)} name={text.name} description={text.description} />
       {(trail.outer || trail.limited) && (
         <div className="trail-badges">
           {trail.outer && (
