@@ -5,12 +5,14 @@ type Props = {
   photos: string[];
   index: number;
   name: string;
+  /** Trail description, shown under the caption. */
+  description?: string;
   onStep: (by: number) => void;
   onClose: () => void;
 };
 
 /** Full-screen view of one trail photo, shown at the size of the original file. */
-export function PhotoViewer({ photos, index, name, onStep, onClose }: Props) {
+export function PhotoViewer({ photos, index, name, description, onStep, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { t } = useLang();
 
@@ -65,6 +67,7 @@ export function PhotoViewer({ photos, index, name, onStep, onClose }: Props) {
       <div className="viewer-caption">
         {name}
         {many && ` · ${index + 1} / ${photos.length}`}
+        {description && <p className="viewer-description">{description}</p>}
       </div>
     </dialog>
   );

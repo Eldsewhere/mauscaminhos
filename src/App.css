@@ -326,6 +326,15 @@ h2 {
   text-align: center;
   color: #fff;
   font-size: 0.95rem;
+  padding: 0 16px;
+}
+
+.viewer-description {
+  max-width: 60ch;
+  margin: 6px auto 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  opacity: 0.85;
 }
 
 .photo-nav {
