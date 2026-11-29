@@ -12,12 +12,26 @@ type Props = {
   trail: Trail;
   selected: boolean;
   onSelect: (id: string) => void;
+  /** Whether this trail's full-screen photo viewer is open. */
+  viewing: boolean;
+  /** Open (true) or close (false) this trail's viewer. */
+  onView: (open: boolean) => void;
+  /** Switch the open viewer to the previous (-1) or next (1) trail. */
+  onTrailStep: (by: number) => void;
 };
 
-function PhotoSlider({ photos, name, description }: { photos: string[]; name: string; description?: string }) {
+type SliderProps = {
+  photos: string[];
+  name: string;
+  description?: string;
+  viewing: boolean;
+  onView: (open: boolean) => void;
+  onTrailStep: (by: number) => void;
+};
+
+function PhotoSlider({ photos, name, description, viewing, onView, onTrailStep }: SliderProps) {
   // Each page load starts on a random photo; the arrows still go through all of them in order.
   const [index, setIndex] = useState(() => Math.floor(Math.random() * photos.length));
-  const [viewing, setViewing] = useState(false);
   const { t } = useLang();
 
   if (!photos.length) {
@@ -32,7 +46,7 @@ function PhotoSlider({ photos, name, description }: { photos: string[]; name: st
 
   return (
     <div className="trail-photo">
-      <button type="button" className="photo-open" aria-label={t.openPhotos(name)} onClick={() => setViewing(true)}>
+      <button type="button" className="photo-open" aria-label={t.openPhotos(name)} onClick={() => onView(true)}>
         <img src={photos[index]} alt={t.photoAlt(name, index + 1, photos.length)} loading="lazy" />
       </button>
       {viewing && (
@@ -42,7 +56,8 @@ function PhotoSlider({ photos, name, description }: { photos: string[]; name: st
           name={name}
           description={description}
           onStep={step}
-          onClose={() => setViewing(false)}
+          onTrailStep={onTrailStep}
+          onClose={() => onView(false)}
         />
       )}
       {photos.length > 1 && (
@@ -62,7 +77,7 @@ function PhotoSlider({ photos, name, description }: { photos: string[]; name: st
   );
 }
 
-export function TrailCard({ trail, selected, onSelect }: Props) {
+export function TrailCard({ trail, selected, onSelect, viewing, onView, onTrailStep }: Props) {
   const { lang, t } = useLang();
   const text = trailText(trail, lang);
   return (
@@ -71,7 +86,14 @@ export function TrailCard({ trail, selected, onSelect }: Props) {
       className={selected ? 'trail-card selected' : 'trail-card'}
       style={trail.area ? ({ '--area': AREA_COLORS[trail.area] } as CSSProperties) : undefined}
     >
-      <PhotoSlider photos={photosFor(trail.id)} name={text.name} description={text.description} />
+      <PhotoSlider
+        photos={photosFor(trail.id)}
+        name={text.name}
+        description={text.description}
+        viewing={viewing}
+        onView={onView}
+        onTrailStep={onTrailStep}
+      />
       {(trail.outer || trail.limited) && (
         <div className="trail-badges">
           {trail.outer && (

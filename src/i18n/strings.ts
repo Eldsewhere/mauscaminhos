@@ -7,6 +7,9 @@ export const ui = {
   en: {
     langName: "English",
     langSwitch: "Language",
+    tagline: "How well do you know Porto?",
+    intro:
+      "A group for walking and exploring the lesser-known parts of Porto and its surroundings, all reachable by public transport.",
     mapLabel: "Map of trails",
     trailsLabel: "Trails",
     comingSoon: "Coming soon.",
@@ -28,11 +31,15 @@ export const ui = {
       `${name}, photo ${i} of ${n}`,
     previousPhoto: "Previous photo",
     nextPhoto: "Next photo",
+    trailStepHint: "Scroll or swipe up and down to change trail",
     close: "Close",
   },
   pt: {
     langName: "Português",
     langSwitch: "Idioma",
+    tagline: "Quão bem conheces o Porto?",
+    intro:
+      "Grupo de caminhadas e exploração nas áreas menos conhecidas do Porto e arredores, acessíveis por transporte público.",
     mapLabel: "Mapa dos percursos",
     trailsLabel: "Percursos",
     comingSoon: "Em breve.",
@@ -54,6 +61,7 @@ export const ui = {
       `${name}, fotografia ${i} de ${n}`,
     previousPhoto: "Fotografia anterior",
     nextPhoto: "Fotografia seguinte",
+    trailStepHint: "Desliza para cima ou para baixo para mudar de percurso",
     close: "Fechar",
   },
 } satisfies Record<Lang, unknown>;

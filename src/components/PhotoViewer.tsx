@@ -8,11 +8,29 @@ type Props = {
   /** Trail description, shown under the caption. */
   description?: string;
   onStep: (by: number) => void;
+  /** Move to the previous (-1) or next (1) trail; scrolling, swiping up/down and ↑/↓ call it. */
+  onTrailStep?: (by: number) => void;
   onClose: () => void;
 };
 
-/** Full-screen view of one trail photo, shown at the size of the original file. */
-export function PhotoViewer({ photos, index, name, description, onStep, onClose }: Props) {
+// One trail per scroll gesture: a step needs a short pause in wheel events (trackpads keep firing
+// them while the scroll coasts) and a gap since the last step. Kept outside the component because
+// each step unmounts this viewer and mounts the next trail's.
+const WHEEL_QUIET_MS = 250;
+const STEP_GAP_MS = 450;
+const SWIPE_MIN_PX = 60;
+let lastWheelAt = 0;
+let lastStepAt = 0;
+
+/** True when the event is over the description and the description can still scroll that way. */
+function scrollsInside(target: EventTarget | null, dy: number) {
+  const box = target instanceof Element ? target.closest('.viewer-description') : null;
+  if (!box) return false;
+  return dy > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 1 : box.scrollTop > 0;
+}
+
+/** Full-screen view of one trail photo, sized to fill the space above the caption. */
+export function PhotoViewer({ photos, index, name, description, onStep, onTrailStep, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { t } = useLang();
 
@@ -23,6 +41,57 @@ export function PhotoViewer({ photos, index, name, description, onStep, onClose 
     const d = dialog.current;
     if (d && !d.open) d.showModal();
   }, []);
+
+  // Wheel and touch listeners are added by hand: React's are passive, so they can't stop the page
+  // behind the viewer from scrolling.
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d || !onTrailStep) return;
+
+    const step = (by: number) => {
+      const now = Date.now();
+      if (now - lastStepAt < STEP_GAP_MS) return;
+      lastStepAt = now;
+      onTrailStep(by);
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (scrollsInside(e.target, e.deltaY)) return;
+      e.preventDefault();
+      const now = Date.now();
+      const quiet = now - lastWheelAt > WHEEL_QUIET_MS;
+      lastWheelAt = now;
+      if (!quiet || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      if (e.deltaY !== 0) step(e.deltaY > 0 ? 1 : -1);
+    };
+
+    let startX = 0;
+    let startY = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!scrollsInside(e.target, startY - e.touches[0].clientY)) e.preventDefault();
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      const dx = startX - e.changedTouches[0].clientX;
+      const dy = startY - e.changedTouches[0].clientY;
+      if (scrollsInside(e.target, dy)) return;
+      if (Math.abs(dy) >= SWIPE_MIN_PX && Math.abs(dy) > 1.5 * Math.abs(dx)) step(dy > 0 ? 1 : -1); // swipe up: next
+    };
+
+    d.addEventListener('wheel', onWheel, { passive: false });
+    d.addEventListener('touchstart', onTouchStart, { passive: true });
+    d.addEventListener('touchmove', onTouchMove, { passive: false });
+    d.addEventListener('touchend', onTouchEnd);
+    return () => {
+      d.removeEventListener('wheel', onWheel);
+      d.removeEventListener('touchstart', onTouchStart);
+      d.removeEventListener('touchmove', onTouchMove);
+      d.removeEventListener('touchend', onTouchEnd);
+    };
+  }, [onTrailStep]);
 
   const many = photos.length > 1;
 
@@ -43,6 +112,16 @@ export function PhotoViewer({ photos, index, name, description, onStep, onClose 
         if (e.key === 'Escape') {
           e.preventDefault();
           onClose();
+          return;
+        }
+        if (onTrailStep && (e.key === 'ArrowDown' || e.key === 'PageDown')) {
+          e.preventDefault();
+          onTrailStep(1);
+          return;
+        }
+        if (onTrailStep && (e.key === 'ArrowUp' || e.key === 'PageUp')) {
+          e.preventDefault();
+          onTrailStep(-1);
           return;
         }
         if (!many) return;
@@ -68,6 +147,7 @@ export function PhotoViewer({ photos, index, name, description, onStep, onClose 
         <span className="viewer-title">{name}</span>
         {many && <span className="viewer-count">{` · ${index + 1} / ${photos.length}`}</span>}
         {description && <p className="viewer-description">{description}</p>}
+        {onTrailStep && <p className="viewer-hint">{t.trailStepHint}</p>}
       </div>
     </dialog>
   );
