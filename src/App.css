@@ -67,6 +67,18 @@
   margin-bottom: 8px;
 }
 
+.site-header .site-tagline {
+  margin: 6px 0 2px;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.site-header .site-intro {
+  margin: 0 0 14px;
+  max-width: 65ch;
+}
+
 .instagram-link {
   display: inline-flex;
   align-items: center;
@@ -357,6 +369,12 @@ h2 {
   text-align: left;
   max-height: 30vh;
   overflow-y: auto;
+}
+
+.viewer-hint {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  opacity: 0.6;
 }
 
 .photo-nav {

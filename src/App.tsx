@@ -2,13 +2,33 @@ import { useState, type CSSProperties } from "react";
 import { TrailCard } from "./components/TrailCard";
 import { LanguageSwitch } from "./components/LanguageSwitch";
 import { TrailMap } from "./components/TrailMap";
+import { photosFor } from "./data/photos";
 import { AREA_COLORS, areas, trails, type Trail } from "./data/trails";
 import { useLang } from "./i18n/context";
 import "./App.css";
 
+/** Trails with photos, in the order their cards appear (by area, then those without one): the order the photo viewer steps through. */
+const viewerOrder = [
+  ...areas.flatMap((area) => trails.filter((trail) => trail.area === area)),
+  ...trails.filter((trail) => !trail.area),
+].filter((trail) => photosFor(trail.id).length > 0);
+
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [viewingId, setViewingId] = useState<string | null>(null);
   const { t } = useLang();
+
+  // Scrolling in the photo viewer moves to the next or previous trail (stopping at either end),
+  // and brings that trail's card into view behind it, so closing the viewer leaves you there.
+  const stepTrail = (by: number) => {
+    const i = viewerOrder.findIndex((trail) => trail.id === viewingId);
+    const next = viewerOrder[i + by];
+    if (i < 0 || !next) return;
+    setViewingId(next.id);
+    document
+      .getElementById(`trail-${next.id}`)
+      ?.scrollIntoView({ block: "center" });
+  };
 
   // Picking a trail on the map scrolls its card into view.
   const selectFromMap = (id: string) => {
@@ -26,6 +46,9 @@ export default function App() {
           trail={trail}
           selected={trail.id === selectedId}
           onSelect={setSelectedId}
+          viewing={trail.id === viewingId}
+          onView={(open) => setViewingId(open ? trail.id : null)}
+          onTrailStep={stepTrail}
         />
       ))}
     </div>
@@ -64,6 +87,8 @@ export default function App() {
     <div className="page">
       <header className="site-header">
         <h1>Maus Caminhos</h1>
+        <p className="site-tagline">{t.tagline}</p>
+        <p className="site-intro">{t.intro}</p>
         <div className="header-row">
         <a
           className="instagram-link"
