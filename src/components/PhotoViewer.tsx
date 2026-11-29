@@ -65,8 +65,8 @@ export function PhotoViewer({ photos, index, name, description, onStep, onClose 
         </>
       )}
       <div className="viewer-caption">
-        {name}
-        {many && ` · ${index + 1} / ${photos.length}`}
+        <span className="viewer-title">{name}</span>
+        {many && <span className="viewer-count">{` · ${index + 1} / ${photos.length}`}</span>}
         {description && <p className="viewer-description">{description}</p>}
       </div>
     </dialog>
