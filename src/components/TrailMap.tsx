@@ -43,6 +43,8 @@ type Props = {
   trails: Trail[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Bump to fly to the selected trail's pin and open its popup again, even if it was already selected. */
+  flyRequest?: number;
 };
 
 /** Trails that start at the same spot share one pin. */
@@ -76,15 +78,15 @@ function WatchZoom({ onZoom }: { onZoom: (zoom: number) => void }) {
   return null;
 }
 
-function FlyToSelected({ trail }: { trail: Trail | undefined }) {
+function FlyToSelected({ trail, request }: { trail: Trail | undefined; request?: number }) {
   const map = useMap();
   useEffect(() => {
     if (trail?.position) map.flyTo(trail.position, Math.max(map.getZoom(), 15), { duration: 0.8 });
-  }, [map, trail]);
+  }, [map, trail, request]);
   return null;
 }
 
-export function TrailMap({ trails, selectedId, onSelect }: Props) {
+export function TrailMap({ trails, selectedId, onSelect, flyRequest }: Props) {
   const pins = useMemo(() => groupByStart(trails), [trails]);
   const markers = useRef<Record<string, L.Marker | null>>({});
   const selected = trails.find((t) => t.id === selectedId);
@@ -95,7 +97,7 @@ export function TrailMap({ trails, selectedId, onSelect }: Props) {
 
   useEffect(() => {
     if (selected?.position) markers.current[selected.position.join(',')]?.openPopup();
-  }, [selected]);
+  }, [selected, flyRequest]);
 
   return (
     <MapContainer center={[41.17, -8.6]} zoom={12} scrollWheelZoom={false} className="trail-map">
@@ -149,7 +151,7 @@ export function TrailMap({ trails, selectedId, onSelect }: Props) {
       ))}
       <WatchZoom onZoom={setZoom} />
       <FitAllPins pins={pins} />
-      <FlyToSelected trail={selected} />
+      <FlyToSelected trail={selected} request={flyRequest} />
     </MapContainer>
   );
 }

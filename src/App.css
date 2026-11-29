@@ -530,6 +530,12 @@ h2 {
 .transport-unir { --badge-bg: #6b4fa0; background: var(--badge-bg); }
 .transport-bus { --badge-bg: #5d6b70; background: var(--badge-bg); padding-right: 4px; }
 
+/* On a card, a badge takes you to the trail's pin on the map. */
+.trail-card .transport-badge:hover {
+  filter: brightness(1.2);
+  box-shadow: 0 0 0 2px rgb(0 0 0 / 0.12);
+}
+
 /* In a card, centre the badge on the first line of text, so it stays put when a name wraps.
    The Circular badge in the label column gets the same offset, so it lines up with the transport badge beside it. */
 .trail-body dd .transport-badge,
