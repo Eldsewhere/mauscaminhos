@@ -11,6 +11,8 @@ export const ui = {
     intro:
       "A group for walking and exploring the lesser-known parts of Porto and its surroundings, all reachable by public transport.",
     mapLabel: "Map of trails",
+    fullscreen: "Full-screen map",
+    exitFullscreen: "Exit full screen",
     trailsLabel: "Trails",
     comingSoon: "Coming soon.",
     photoComingSoon: "Photo coming soon",
@@ -41,6 +43,8 @@ export const ui = {
     intro:
       "Grupo de caminhadas e exploração nas áreas menos conhecidas do Porto e arredores, acessíveis por transporte público.",
     mapLabel: "Mapa dos percursos",
+    fullscreen: "Mapa em ecrã inteiro",
+    exitFullscreen: "Sair do ecrã inteiro",
     trailsLabel: "Percursos",
     comingSoon: "Em breve.",
     photoComingSoon: "Fotografia em breve",

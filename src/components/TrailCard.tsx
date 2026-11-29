@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { photosFor } from '../data/photos';
 import { PhotoViewer } from './PhotoViewer';
 import { AREA_COLORS, trailText, type Trail } from '../data/trails';
@@ -26,12 +26,14 @@ type SliderProps = {
   photos: string[];
   name: string;
   description?: string;
+  /** Start and end with their transport badges, for the full-screen viewer's caption. */
+  route: ReactNode;
   viewing: boolean;
   onView: (open: boolean) => void;
   onTrailStep: (by: number) => void;
 };
 
-function PhotoSlider({ photos, name, description, viewing, onView, onTrailStep }: SliderProps) {
+function PhotoSlider({ photos, name, description, route, viewing, onView, onTrailStep }: SliderProps) {
   // Each page load starts on a random photo; the arrows still go through all of them in order.
   const [index, setIndex] = useState(() => Math.floor(Math.random() * photos.length));
   const { t } = useLang();
@@ -57,6 +59,7 @@ function PhotoSlider({ photos, name, description, viewing, onView, onTrailStep }
           index={index}
           name={name}
           description={description}
+          route={route}
           onStep={step}
           onTrailStep={onTrailStep}
           onClose={() => onView(false)}
@@ -92,6 +95,22 @@ export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onV
         photos={photosFor(trail.id)}
         name={text.name}
         description={text.description}
+        route={
+          <>
+            <span className="viewer-stop">
+              {trail.circular ? <span className="trail-badge circular-badge">{t.circular}</span> : `${t.start}:`}
+              <TransportBadge operator={operatorOf(trail.start)} />
+              {text.start ?? '—'}
+            </span>
+            {!trail.circular && (
+              <span className="viewer-stop">
+                {`${t.end}:`}
+                <TransportBadge operator={operatorOf(trail.end)} />
+                {text.end ?? '—'}
+              </span>
+            )}
+          </>
+        }
         viewing={viewing}
         onView={onView}
         onTrailStep={onTrailStep}
