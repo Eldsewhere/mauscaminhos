@@ -12,6 +12,8 @@ type Props = {
   trail: Trail;
   selected: boolean;
   onSelect: (id: string) => void;
+  /** Scroll to the map and show this trail's pin; clicking a transport badge calls it. */
+  onShowOnMap: (id: string) => void;
   /** Whether this trail's full-screen photo viewer is open. */
   viewing: boolean;
   /** Open (true) or close (false) this trail's viewer. */
@@ -77,7 +79,7 @@ function PhotoSlider({ photos, name, description, viewing, onView, onTrailStep }
   );
 }
 
-export function TrailCard({ trail, selected, onSelect, viewing, onView, onTrailStep }: Props) {
+export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onView, onTrailStep }: Props) {
   const { lang, t } = useLang();
   const text = trailText(trail, lang);
   return (
@@ -108,7 +110,16 @@ export function TrailCard({ trail, selected, onSelect, viewing, onView, onTrailS
           )}
         </div>
       )}
-      <button type="button" className="trail-card-button" onClick={() => onSelect(trail.id)}>
+      <button
+        type="button"
+        className="trail-card-button"
+        onClick={(e) => {
+          // The badges sit inside this button (a button can't hold another), so a click on one is caught here.
+          const onBadge = e.target instanceof Element && e.target.closest('.transport-badge');
+          if (onBadge) onShowOnMap(trail.id);
+          else onSelect(trail.id);
+        }}
+      >
         <div className="trail-body">
           <h4>{text.name}</h4>
           <dl>

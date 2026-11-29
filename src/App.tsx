@@ -16,6 +16,7 @@ const viewerOrder = [
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [viewingId, setViewingId] = useState<string | null>(null);
+  const [mapRequest, setMapRequest] = useState(0);
   const { t } = useLang();
 
   // Scrolling in the photo viewer moves to the next or previous trail (stopping at either end),
@@ -38,6 +39,16 @@ export default function App() {
       ?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
 
+  // Clicking a transport badge on a card scrolls up to the map, which flies to that trail's pin
+  // and opens its popup (see TrailMap).
+  const showOnMap = (id: string) => {
+    setSelectedId(id);
+    setMapRequest((n) => n + 1); // fly again even if this trail was already selected
+    document
+      .getElementById("trail-map")
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
   const grid = (list: Trail[]) => (
     <div className="trail-grid">
       {list.map((trail) => (
@@ -46,6 +57,7 @@ export default function App() {
           trail={trail}
           selected={trail.id === selectedId}
           onSelect={setSelectedId}
+          onShowOnMap={showOnMap}
           viewing={trail.id === viewingId}
           onView={(open) => setViewingId(open ? trail.id : null)}
           onTrailStep={stepTrail}
@@ -124,10 +136,11 @@ export default function App() {
       </header>
 
       <main>
-        <section aria-label={t.mapLabel}>
+        <section id="trail-map" aria-label={t.mapLabel}>
           <TrailMap
             trails={trails}
             selectedId={selectedId}
+            flyRequest={mapRequest}
             onSelect={selectFromMap}
           />
         </section>
