@@ -256,22 +256,30 @@ h2 {
   max-width: none;
   max-height: none;
   margin: 0;
-  padding: 0;
+  /* Room at the top for the close button; the caption sits in its own row under the photo. */
+  padding: 72px 16px 20px;
+  box-sizing: border-box;
   border: none;
   background: transparent;
   display: grid;
-  place-items: center;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  gap: 16px;
 }
 
 .photo-viewer::backdrop {
   background: rgb(0 0 0 / 0.88);
 }
 
+/* The photo fills whatever space the caption leaves (scaled up or down, never cropped), so they
+   never overlap and small files still show large. The viewer lives inside .trail-photo, so undo
+   that rule's absolute positioning. */
 .photo-viewer img {
-  max-width: calc(100vw - 32px);
-  max-height: calc(100vh - 96px);
+  position: static;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  border-radius: 6px;
 }
 
 .viewer-close,
@@ -319,22 +327,36 @@ h2 {
 }
 
 .viewer-caption {
-  position: fixed;
-  bottom: 18px;
-  left: 0;
-  right: 0;
+  width: 100%;
+  max-width: 70ch;
+  box-sizing: border-box;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #1c1c1e;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.5);
   text-align: center;
   color: #fff;
   font-size: 0.95rem;
-  padding: 0 16px;
+}
+
+.viewer-title {
+  font-weight: 600;
+}
+
+.viewer-count {
+  opacity: 0.7;
 }
 
 .viewer-description {
-  max-width: 60ch;
-  margin: 6px auto 0;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  opacity: 0.85;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-align: left;
+  max-height: 30vh;
+  overflow-y: auto;
 }
 
 .photo-nav {
