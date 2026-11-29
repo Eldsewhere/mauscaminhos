@@ -86,7 +86,57 @@ function FlyToSelected({ trail, request }: { trail: Trail | undefined; request?:
   return null;
 }
 
-export function TrailMap({ trails, selectedId, onSelect, flyRequest }: Props) {
+/** Keeps Leaflet in step with the fullscreen toggle: re-measure the new size, and zoom with the
+    mouse wheel only while fullscreen (on the page it would hijack scrolling). */
+function SyncFullscreen({ full }: { full: boolean }) {
+  const map = useMap();
+  useEffect(() => {
+    map.invalidateSize();
+    if (full) map.scrollWheelZoom.enable();
+    else map.scrollWheelZoom.disable();
+  }, [map, full]);
+  return null;
+}
+
+const expandIcon = (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const collapseIcon = (
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+    <path d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export function TrailMap({ trails, selectedId, onSelect: selectTrail, flyRequest }: Props) {
+  // Fullscreen is done with CSS (the map covers the window) rather than the Fullscreen API,
+  // which iPhones don't support for page elements.
+  const [full, setFull] = useState(false);
+
+  useEffect(() => {
+    if (!full) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFull(false);
+    };
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden'; // keep the page behind from scrolling
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [full]);
+
+  // Picking a trail in a popup scrolls the page to its card, so leave fullscreen first, and wait a
+  // frame for the page to be back in place and scrollable before scrolling.
+  const onSelect = (id: string) => {
+    if (!full) return selectTrail(id);
+    setFull(false);
+    requestAnimationFrame(() => selectTrail(id));
+  };
+
   const pins = useMemo(() => groupByStart(trails), [trails]);
   const markers = useRef<Record<string, L.Marker | null>>({});
   const selected = trails.find((t) => t.id === selectedId);
@@ -100,6 +150,17 @@ export function TrailMap({ trails, selectedId, onSelect, flyRequest }: Props) {
   }, [selected, flyRequest]);
 
   return (
+    <div className={full ? 'trail-map-wrap full' : 'trail-map-wrap'}>
+    <button
+      type="button"
+      className="map-fullscreen"
+      aria-pressed={full}
+      aria-label={full ? t.exitFullscreen : t.fullscreen}
+      title={full ? t.exitFullscreen : t.fullscreen}
+      onClick={() => setFull((f) => !f)}
+    >
+      {full ? collapseIcon : expandIcon}
+    </button>
     <MapContainer center={[41.17, -8.6]} zoom={12} scrollWheelZoom={false} className="trail-map">
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -152,6 +213,8 @@ export function TrailMap({ trails, selectedId, onSelect, flyRequest }: Props) {
       <WatchZoom onZoom={setZoom} />
       <FitAllPins pins={pins} />
       <FlyToSelected trail={selected} request={flyRequest} />
+      <SyncFullscreen full={full} />
     </MapContainer>
+    </div>
   );
 }

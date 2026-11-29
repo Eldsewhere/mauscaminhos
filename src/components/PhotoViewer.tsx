@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useLang } from '../i18n/context';
 
 type Props = {
@@ -7,6 +7,8 @@ type Props = {
   name: string;
   /** Trail description, shown under the caption. */
   description?: string;
+  /** Start and end of the trail with their transport badges, shown under the name. */
+  route?: ReactNode;
   onStep: (by: number) => void;
   /** Move to the previous (-1) or next (1) trail; scrolling, swiping up/down and ↑/↓ call it. */
   onTrailStep?: (by: number) => void;
@@ -30,7 +32,7 @@ function scrollsInside(target: EventTarget | null, dy: number) {
 }
 
 /** Full-screen view of one trail photo, sized to fill the space above the caption. */
-export function PhotoViewer({ photos, index, name, description, onStep, onTrailStep, onClose }: Props) {
+export function PhotoViewer({ photos, index, name, description, route, onStep, onTrailStep, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { t } = useLang();
 
@@ -146,6 +148,7 @@ export function PhotoViewer({ photos, index, name, description, onStep, onTrailS
       <div className="viewer-caption">
         <span className="viewer-title">{name}</span>
         {many && <span className="viewer-count">{` · ${index + 1} / ${photos.length}`}</span>}
+        {route && <div className="viewer-route">{route}</div>}
         {description && <p className="viewer-description">{description}</p>}
         {onTrailStep && <p className="viewer-hint">{t.trailStepHint}</p>}
       </div>
