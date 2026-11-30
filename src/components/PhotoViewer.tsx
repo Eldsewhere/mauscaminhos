@@ -1,7 +1,10 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useLang } from '../i18n/context';
+import { clearSharedPhoto, setSharedPhoto, sharedPhotoUrl } from '../share';
 
 type Props = {
+  /** The trail's id: kept in the page URL with the photo number, so the link can be shared. */
+  trailId: string;
   photos: string[];
   index: number;
   name: string;
@@ -32,9 +35,35 @@ function scrollsInside(target: EventTarget | null, dy: number) {
 }
 
 /** Full-screen view of one trail photo, sized to fill the space above the caption. */
-export function PhotoViewer({ photos, index, name, description, route, onStep, onTrailStep, onClose }: Props) {
+export function PhotoViewer({ trailId, photos, index, name, description, route, onStep, onTrailStep, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [copied, setCopied] = useState(false);
   const { t } = useLang();
+
+  // Keep the address bar on this trail and photo while the viewer is open; clear it on close.
+  // (Stepping to another trail unmounts this viewer first, then the next one sets its own.)
+  useEffect(() => setSharedPhoto(trailId, index), [trailId, index]);
+  useEffect(() => clearSharedPhoto, []);
+
+  // Phones get the system share sheet; elsewhere the link is copied.
+  const share = async () => {
+    const url = sharedPhotoUrl(trailId, index);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: name, url });
+      } catch {
+        // cancelled
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // clipboard blocked: the URL is still in the address bar
+    }
+  };
 
   // A native <dialog> gives us the dark backdrop, focus trapping and Esc to close.
   // No close() on cleanup: its async "close" event would shut the viewer right after it opens
@@ -134,6 +163,24 @@ export function PhotoViewer({ photos, index, name, description, route, onStep, o
       <img src={photos[index]} alt={t.photoAlt(name, index + 1, photos.length)} />
       <button type="button" className="viewer-close" aria-label={t.close} onClick={onClose}>
         ×
+      </button>
+      <button
+        type="button"
+        className={copied ? 'viewer-share copied' : 'viewer-share'}
+        aria-label={t.share}
+        title={copied ? t.linkCopied : t.share}
+        onClick={share}
+      >
+        {copied ? (
+          t.linkCopied
+        ) : (
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="18" cy="5" r="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+            <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+            <circle cx="18" cy="19" r="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+            <path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        )}
       </button>
       {many && (
         <>

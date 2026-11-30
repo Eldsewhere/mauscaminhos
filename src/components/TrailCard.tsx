@@ -20,9 +20,13 @@ type Props = {
   onView: (open: boolean) => void;
   /** Switch the open viewer to the previous (-1) or next (1) trail. */
   onTrailStep: (by: number) => void;
+  /** Photo to start on (0-based), from a shared link; otherwise a random one. */
+  initialPhoto?: number;
 };
 
 type SliderProps = {
+  trailId: string;
+  initialPhoto?: number;
   photos: string[];
   name: string;
   description?: string;
@@ -33,9 +37,13 @@ type SliderProps = {
   onTrailStep: (by: number) => void;
 };
 
-function PhotoSlider({ photos, name, description, route, viewing, onView, onTrailStep }: SliderProps) {
-  // Each page load starts on a random photo; the arrows still go through all of them in order.
-  const [index, setIndex] = useState(() => Math.floor(Math.random() * photos.length));
+function PhotoSlider({ trailId, initialPhoto, photos, name, description, route, viewing, onView, onTrailStep }: SliderProps) {
+  // Each page load starts on a random photo (or the shared one); the arrows still go through all of them in order.
+  const [index, setIndex] = useState(() =>
+    initialPhoto !== undefined && initialPhoto < photos.length
+      ? initialPhoto
+      : Math.floor(Math.random() * photos.length),
+  );
   const { t } = useLang();
 
   if (!photos.length) {
@@ -55,6 +63,7 @@ function PhotoSlider({ photos, name, description, route, viewing, onView, onTrai
       </button>
       {viewing && (
         <PhotoViewer
+          trailId={trailId}
           photos={photos}
           index={index}
           name={name}
@@ -82,7 +91,7 @@ function PhotoSlider({ photos, name, description, route, viewing, onView, onTrai
   );
 }
 
-export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onView, onTrailStep }: Props) {
+export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onView, onTrailStep, initialPhoto }: Props) {
   const { lang, t } = useLang();
   const text = trailText(trail, lang);
   return (
@@ -92,6 +101,8 @@ export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onV
       style={trail.area ? ({ '--area': AREA_COLORS[trail.area] } as CSSProperties) : undefined}
     >
       <PhotoSlider
+        trailId={trail.id}
+        initialPhoto={initialPhoto}
         photos={photosFor(trail.id)}
         name={text.name}
         description={text.description}

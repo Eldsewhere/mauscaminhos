@@ -1,10 +1,11 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { TrailCard } from "./components/TrailCard";
 import { LanguageSwitch } from "./components/LanguageSwitch";
 import { TrailMap } from "./components/TrailMap";
 import { photosFor } from "./data/photos";
 import { AREA_COLORS, areas, trails, type Trail } from "./data/trails";
 import { useLang } from "./i18n/context";
+import { readSharedPhoto } from "./share";
 import "./App.css";
 
 /** The two list sections: walks first, then events. */
@@ -28,13 +29,30 @@ const viewerOrders: Record<Tab, Trail[]> = {
   events: inCardOrder(events).filter((trail) => photosFor(trail.id).length > 0),
 };
 
+/** A trail photo named in the URL (a shared link), if that trail is on the page and has photos. */
+const shared = (() => {
+  const s = readSharedPhoto();
+  return s && trails.some((trail) => trail.id === s.trailId) && photosFor(s.trailId).length > 0
+    ? s
+    : null;
+})();
+
 export default function App() {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [viewingId, setViewingId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(shared?.trailId ?? null);
+  // A shared link opens straight on its photo, in its tab.
+  const [viewingId, setViewingId] = useState<string | null>(shared?.trailId ?? null);
   const [mapRequest, setMapRequest] = useState(0);
-  const [tab, setTab] = useState<Tab>("walks");
+  const [tab, setTab] = useState<Tab>(shared ? tabOf(shared.trailId) : "walks");
   const { t } = useLang();
   const viewerOrder = viewerOrders[tab];
+
+  // Put the shared trail's card behind the viewer, so closing it leaves you there.
+  useEffect(() => {
+    if (shared)
+      document
+        .getElementById(`trail-${shared.trailId}`)
+        ?.scrollIntoView({ block: "center" });
+  }, []);
 
   // Scrolling in the photo viewer moves to the next or previous trail (stopping at either end),
   // and brings that trail's card into view behind it, so closing the viewer leaves you there.
@@ -82,6 +100,7 @@ export default function App() {
           viewing={trail.id === viewingId}
           onView={(open) => setViewingId(open ? trail.id : null)}
           onTrailStep={stepTrail}
+          initialPhoto={trail.id === shared?.trailId ? shared.photo : undefined}
         />
       ))}
     </div>
