@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { TrailCard } from "./components/TrailCard";
+import { InfoTip } from "./components/InfoTip";
 import { LanguageSwitch } from "./components/LanguageSwitch";
 import { TrailMap } from "./components/TrailMap";
 import { photosFor } from "./data/photos";
@@ -171,6 +172,7 @@ export default function App() {
           </svg>
           @mauscaminhos.porto
         </a>
+        <InfoTip label={t.aboutLabel} text={t.about} />
         <LanguageSwitch />
         </div>
       </header>
