@@ -77,6 +77,7 @@ const ISMAI: [number, number] = [41.26886, -8.61543];
 const PRACA_DO_IMPERIO: [number, number] = [41.1556, -8.67127];
 const MANUEL_LEAO: [number, number] = [41.11064, -8.60003];
 const GENERAL_TORRES: [number, number] = [41.12686, -8.60586]; // General Torres metro station, Vila Nova de Gaia (check this)
+const D_JOAO_II: [number, number] = [41.11966, -8.60609]; // D. João II metro station, Vila Nova de Gaia
 const GONDOMAR_SOUTO: [number, number] = [41.1366, -8.53077];
 const FANZERES: [number, number] = [41.17127, -8.54278];
 // Best matches found on OpenStreetMap; check these.
@@ -414,6 +415,36 @@ const allTrails: Trail[] = [
       "In this edition of Porto Open House we visited Quinta do Mitra, the Gato housing development, the Pires de Lima school, the rooftop of the STOP shopping centre, Quinta de São Gens, the Monchique Convent, the Abrigo dos Pequeninos and the M-ODU construction works.",
     descriptionPt:
       "Nesta edição do Porto Open House foi possível visitar a Quinta do Mitra, o empreendimento do Gato, a escola Pires de Lima, ir ao telhado do centro comercial STOP, a Quinta de São Gens, o Convento de Monchique, o Abrigo dos Pequeninos e as obras do M-ODU.",
+  },
+  {
+    id: "zoo-santo-inacio-lights",
+    name: "Light Figures at Santo Inácio Zoo",
+    namePt: "Figuras de Luz no Zoo de Santo Inácio",
+    area: "Gaia",
+    start: "D. João II metro station",
+    circular: true,
+    landmarks: [],
+    position: D_JOAO_II,
+    event: true,
+    description:
+      "We went to see the light figures at Santo Inácio Zoo, after dark.",
+    descriptionPt:
+      "Fomos ver as figuras de luz no Zoo de Santo Inácio, durante o período noturno.",
+  },
+  {
+    id: "firefly-night",
+    name: "Firefly Night",
+    namePt: "Noite dos Pirilampos",
+    area: "Porto",
+    start: "Campanhã metro station",
+    circular: true,
+    landmarks: [],
+    position: CAMPANHA,
+    event: true,
+    description:
+      "We went to watch fireflies at night around Noeda, near Campanhã station, on an outing organised by the Soalheira association.",
+    descriptionPt:
+      "Fomos observar pirilampos à noite na zona da Noeda, ao pé da estação de Campanhã, promovido pela associação da Soalheira.",
   },
   {
     id: "leca-quinta-da-conceicao",
