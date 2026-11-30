@@ -79,6 +79,59 @@
   max-width: 65ch;
 }
 
+/* WhatsApp icon after the Instagram link, opening the "about" text. The text box is placed against
+   the header (not the button), so it lines up with the intro and never runs off the side of a phone screen. */
+.info-tip-button {
+  display: inline-grid;
+  place-items: center;
+  margin-left: -8px; /* sit closer to the Instagram link than the row's gap */
+  padding: 2px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #25d366;
+  vertical-align: text-bottom;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.info-tip-button:hover,
+.info-tip.open .info-tip-button {
+  transform: scale(1.15);
+}
+
+.info-tip-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.info-tip-text {
+  position: absolute;
+  left: 0;
+  z-index: 1100; /* above the map */
+  max-width: min(65ch, 100%);
+  margin-top: 1.9em;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  white-space: pre-line; /* keep the text's paragraph breaks */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s, visibility 0.15s;
+}
+
+.info-tip:hover .info-tip-text,
+.info-tip:focus-within .info-tip-text,
+.info-tip.open .info-tip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
 .instagram-link {
   display: inline-flex;
   align-items: center;

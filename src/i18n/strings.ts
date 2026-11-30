@@ -10,6 +10,12 @@ export const ui = {
     tagline: "How well do you know Porto?",
     intro:
       "A group for walking and exploring the lesser-known parts of Porto and its surroundings, all reachable by public transport.",
+    aboutLabel: "About Maus Caminhos",
+    about:
+      "Maus Caminhos was started in 2024 by people who met at other events in Porto, to go walking after work on weekdays: walks of moderate length, around 2 hours, reachable by public transport.\n\n" +
+      "Some of the members have also done other outdoor events at weekends.\n\n" +
+      "We talk on a WhatsApp channel; to join, get in touch with us on our Instagram. We speak Portuguese and English.\n\n" +
+      "The group takes a break during the rainy season, and the third edition starts in March 2027.",
     mapLabel: "Map of trails",
     fullscreen: "Full-screen map",
     exitFullscreen: "Exit full screen",
@@ -43,6 +49,12 @@ export const ui = {
     tagline: "Quão bem conheces o Porto?",
     intro:
       "Grupo de caminhadas e exploração nas áreas menos conhecidas do Porto e arredores, acessíveis por transporte público.",
+    aboutLabel: "Sobre os Maus Caminhos",
+    about:
+      "Os Maus Caminhos foram criados em 2024 por pessoas que se conheceram noutros eventos do Porto, com o objetivo de fazer caminhadas depois do trabalho, durante a semana, com uma duração moderada (perto de 2 horas) e com acesso por transportes públicos.\n\n" +
+      "Também foram realizados outros eventos ao ar livre com alguns dos membros aos fins de semana.\n\n" +
+      "A comunicação é feita através de um canal de WhatsApp; para entrar, contacta-nos através do nosso Instagram. Falamos português e inglês.\n\n" +
+      "O grupo faz uma pausa na época das chuvas, e a terceira edição começa em março de 2027.",
     mapLabel: "Mapa dos percursos",
     fullscreen: "Mapa em ecrã inteiro",
     exitFullscreen: "Sair do ecrã inteiro",
