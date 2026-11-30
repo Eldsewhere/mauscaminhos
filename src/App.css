@@ -363,6 +363,30 @@ h2 {
   padding-bottom: 4px;
 }
 
+/* Share link, left of the close button; shows "Link copied" for a moment after copying. */
+.viewer-share {
+  position: fixed;
+  top: 16px;
+  right: 70px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.viewer-share:hover {
+  background: rgb(255 255 255 / 0.3);
+}
+
 .viewer-nav {
   top: 50%;
   transform: translateY(-50%);

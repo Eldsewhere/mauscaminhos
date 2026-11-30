@@ -34,6 +34,8 @@ export const ui = {
     nextPhoto: "Next photo",
     trailStepHint: "Scroll or swipe up and down to change trail",
     close: "Close",
+    share: "Share link",
+    linkCopied: "Link copied",
   },
   pt: {
     langName: "Português",
@@ -65,6 +67,8 @@ export const ui = {
     nextPhoto: "Fotografia seguinte",
     trailStepHint: "Desliza para cima ou para baixo para mudar de percurso",
     close: "Fechar",
+    share: "Partilhar link",
+    linkCopied: "Link copiado",
   },
 } satisfies Record<Lang, unknown>;
 
