@@ -203,7 +203,6 @@ export function TrailMap({ trails, selectedId, onSelect: selectTrail, flyRequest
                   {name(trail)}
                   {trail.circular && <span className="trail-badge circular-badge">{t.circular}</span>}
                   {trail.outer && <span className="trail-badge outer-badge">{t.outer}</span>}
-                  {trail.limited && <span className="trail-badge limited-badge">{t.limited}</span>}
                 </button>
               ))}
             </div>

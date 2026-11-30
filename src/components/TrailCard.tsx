@@ -115,16 +115,11 @@ export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onV
         onView={onView}
         onTrailStep={onTrailStep}
       />
-      {(trail.outer || trail.limited) && (
+      {trail.outer && (
         <div className="trail-badges">
           {trail.outer && (
             <span className="trail-badge outer-badge" title={t.outerHint}>
               {t.outer}
-            </span>
-          )}
-          {trail.limited && (
-            <span className="trail-badge limited-badge" title={t.limitedHint}>
-              {t.limited}
             </span>
           )}
         </div>
