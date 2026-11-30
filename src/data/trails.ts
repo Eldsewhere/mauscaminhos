@@ -78,6 +78,7 @@ const PRACA_DO_IMPERIO: [number, number] = [41.1556, -8.67127];
 const MANUEL_LEAO: [number, number] = [41.11064, -8.60003];
 const GENERAL_TORRES: [number, number] = [41.12686, -8.60586]; // General Torres metro station, Vila Nova de Gaia (check this)
 const D_JOAO_II: [number, number] = [41.11966, -8.60609]; // D. João II metro station, Vila Nova de Gaia
+const RAMALDE: [number, number] = [41.17297, -8.64185]; // Ramalde metro station, Porto
 const GONDOMAR_SOUTO: [number, number] = [41.1366, -8.53077];
 const FANZERES: [number, number] = [41.17127, -8.54278];
 // Best matches found on OpenStreetMap; check these.
@@ -328,6 +329,20 @@ const allTrails: Trail[] = [
     descriptionPt:
       "Visitamos o Caminho Romântico do Porto, passando pela Quinta da Macieirinha e pela Casa Tait, entrando na zona antiga de Massarelos e caminhando em direção ao Miradouro de Santa Catarina, onde se pode complementar com uma ida ao Jardim Botânico ou ao Parque da Pasteleira.",
   },
+  {
+    id: "around-requesende",
+    name: "Around Requesende",
+    namePt: "À Volta de Requesende",
+    area: "Porto",
+    start: "Ramalde metro station",
+    circular: true,
+    landmarks: [],
+    position: RAMALDE,
+    description:
+      "We walk beside the Ribeira da Granja stream around Requesende and explore the places nearby.",
+    descriptionPt:
+      "Caminhámos ao lado da Ribeira da Granja, na zona de Requesende, e explorámos os locais à volta.",
+  },
 
   // Events (listed in their own section, after the walks)
   {
@@ -445,6 +460,33 @@ const allTrails: Trail[] = [
       "We went to watch fireflies at night around Noeda, near Campanhã station, on an outing organised by the Soalheira association.",
     descriptionPt:
       "Fomos observar pirilampos à noite na zona da Noeda, ao pé da estação de Campanhã, promovido pela associação da Soalheira.",
+  },
+  {
+    id: "uima-christmas-night",
+    name: "Christmas Night on the Uíma River",
+    namePt: "Natal à Noite no Rio Uíma",
+    area: "Santa Maria da Feira",
+    landmarks: [],
+    event: true,
+    description:
+      "We went back to the Uíma river at night to see the Christmas lights around Caldas de São Jorge.",
+    descriptionPt:
+      "Voltámos ao rio Uíma à noite para ver as luzes de Natal na zona das Caldas de São Jorge.",
+  },
+  {
+    id: "associacao-soalheira",
+    name: "Noeda and the Soalheira Association",
+    namePt: "Noeda e Associação Soalheira",
+    area: "Porto",
+    start: "Campanhã metro station",
+    circular: true,
+    landmarks: [],
+    position: CAMPANHA,
+    event: true,
+    description:
+      "We visited the Soalheira association, which is fighting for survival because of the high-speed rail (TGV) project and may not be around for much longer.",
+    descriptionPt:
+      "Visitámos a associação da Soalheira, que luta pela sobrevivência por causa do projeto do TGV e poderá ter os dias contados.",
   },
   {
     id: "leca-quinta-da-conceicao",
