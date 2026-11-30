@@ -7,17 +7,34 @@ import { AREA_COLORS, areas, trails, type Trail } from "./data/trails";
 import { useLang } from "./i18n/context";
 import "./App.css";
 
-/** Trails with photos, in the order their cards appear (by area, then those without one): the order the photo viewer steps through. */
-const viewerOrder = [
-  ...areas.flatMap((area) => trails.filter((trail) => trail.area === area)),
-  ...trails.filter((trail) => !trail.area),
-].filter((trail) => photosFor(trail.id).length > 0);
+/** The two list sections: walks first, then events. */
+const walks = trails.filter((trail) => !trail.event);
+const events = trails.filter((trail) => trail.event);
+
+/** A list's trails in the order their cards appear (by area, then those without one). */
+const inCardOrder = (list: Trail[]) => [
+  ...areas.flatMap((area) => list.filter((trail) => trail.area === area)),
+  ...list.filter((trail) => !trail.area),
+];
+
+type Tab = "walks" | "events";
+const tabLists: Record<Tab, Trail[]> = { walks, events };
+const tabOf = (id: string): Tab =>
+  events.some((trail) => trail.id === id) ? "events" : "walks";
+
+/** Per tab, the trails with photos in the order their cards appear: the order the photo viewer steps through. */
+const viewerOrders: Record<Tab, Trail[]> = {
+  walks: inCardOrder(walks).filter((trail) => photosFor(trail.id).length > 0),
+  events: inCardOrder(events).filter((trail) => photosFor(trail.id).length > 0),
+};
 
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [viewingId, setViewingId] = useState<string | null>(null);
   const [mapRequest, setMapRequest] = useState(0);
+  const [tab, setTab] = useState<Tab>("walks");
   const { t } = useLang();
+  const viewerOrder = viewerOrders[tab];
 
   // Scrolling in the photo viewer moves to the next or previous trail (stopping at either end),
   // and brings that trail's card into view behind it, so closing the viewer leaves you there.
@@ -31,12 +48,16 @@ export default function App() {
       ?.scrollIntoView({ block: "center" });
   };
 
-  // Picking a trail on the map scrolls its card into view.
+  // Picking a trail on the map opens its tab and scrolls its card into view
+  // (after the tab has rendered, if it had to switch).
   const selectFromMap = (id: string) => {
     setSelectedId(id);
-    document
-      .getElementById(`trail-${id}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTab(tabOf(id));
+    requestAnimationFrame(() =>
+      document
+        .getElementById(`trail-${id}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+    );
   };
 
   // Clicking a transport badge on a card scrolls up to the map, which flies to that trail's pin
@@ -67,7 +88,7 @@ export default function App() {
   );
 
   // Trails are split by location (Porto, Matosinhos, ...); any without an area go last.
-  const trailList = (list: Trail[]) => {
+  const trailList = (group: string, list: Trail[]) => {
     if (!list.length) return <p className="section-empty">{t.comingSoon}</p>;
     const noArea = list.filter((t) => !t.area);
     return (
@@ -75,7 +96,7 @@ export default function App() {
         {areas.map((area) => {
           const inArea = list.filter((t) => t.area === area);
           if (!inArea.length) return null;
-          const headingId = `area-${area.toLowerCase().replace(/\s+/g, "-")}`;
+          const headingId = `${group}-area-${area.toLowerCase().replace(/\s+/g, "-")}`;
           return (
             <section
               key={area}
@@ -145,9 +166,27 @@ export default function App() {
           />
         </section>
 
-        <section className="trail-list" aria-label={t.trailsLabel}>
-          {trailList(trails)}
-        </section>
+        <div className="trail-list">
+          <div className="list-tabs" role="tablist" aria-label={t.trailsLabel}>
+            {(["walks", "events"] as const).map((key) => (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                id={`tab-${key}`}
+                aria-selected={tab === key}
+                aria-controls="tab-panel"
+                className={tab === key ? "list-tab active" : "list-tab"}
+                onClick={() => setTab(key)}
+              >
+                {t[key]} ({tabLists[key].length})
+              </button>
+            ))}
+          </div>
+          <section id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+            {trailList(tab, tabLists[tab])}
+          </section>
+        </div>
       </main>
     </div>
   );

@@ -61,8 +61,8 @@ export type Trail = {
   hidden?: boolean;
   /** true for trails further out (beyond Porto's neighbouring municipalities, or harder to reach by public transport); the card and map popup show an "Outer trail" badge and the pin is green. */
   outer?: boolean;
-  /** true for places that need a booking or a ticket, or aren't always open; the card and map popup show a "Limited access" badge. */
-  limited?: boolean;
+  /** true for walks that run as events (bookings, tickets or set opening days); listed under "Events" after the walks. */
+  event?: boolean;
 };
 
 // Start-point coordinates, from OpenStreetMap.
@@ -76,6 +76,7 @@ const PARQUE_MAIA: [number, number] = [41.22913, -8.62658];
 const ISMAI: [number, number] = [41.26886, -8.61543];
 const PRACA_DO_IMPERIO: [number, number] = [41.1556, -8.67127];
 const MANUEL_LEAO: [number, number] = [41.11064, -8.60003];
+const GENERAL_TORRES: [number, number] = [41.12686, -8.60586]; // General Torres metro station, Vila Nova de Gaia (check this)
 const GONDOMAR_SOUTO: [number, number] = [41.1366, -8.53077];
 const FANZERES: [number, number] = [41.17127, -8.54278];
 // Best matches found on OpenStreetMap; check these.
@@ -308,9 +309,9 @@ const allTrails: Trail[] = [
     landmarks: [],
     position: HEROISMO,
     description:
-      "We pass through the Quebrantões neighbourhood and out to open ground where the railway to the Maria Pia bridge used to run, explore abandoned buildings and go down to the river. In blackberry season, there's a good harvest to be had.",
+      "We pass through the Quebrantões neighbourhood and out to open ground where the railway to the Maria Pia bridge used to run, explore abandoned buildings and go down to the river.",
     descriptionPt:
-      "Passamos pelo bairro de Quebrantões e vamos a um descampado por onde passava a linha até à ponte Maria Pia, exploramos construções abandonadas e descemos até ao rio. Na época das amoras, dá para uma boa colheita.",
+      "Passamos pelo bairro de Quebrantões e vamos a um descampado por onde passava a linha até à ponte Maria Pia, exploramos construções abandonadas e descemos até ao rio.",
   },
   {
     id: "romantic-path",
@@ -327,7 +328,7 @@ const allTrails: Trail[] = [
       "Visitamos o Caminho Romântico do Porto, passando pela Quinta da Macieirinha e pela Casa Tait, entrando na zona antiga de Massarelos e caminhando em direção ao Miradouro de Santa Catarina, onde se pode complementar com uma ida ao Jardim Botânico ou ao Parque da Pasteleira.",
   },
 
-  // Limited access (listed with the urban trails, with a badge)
+  // Events (listed in their own section, after the walks)
   {
     id: "hortas-do-musas",
     name: "Hortas do Musas",
@@ -336,7 +337,7 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: MUSAS,
-    limited: true,
+    event: true,
     description:
       "A walk through the Musas allotments, which only open on some Saturdays and may not be around for much longer.",
     descriptionPt:
@@ -350,7 +351,7 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: QUINTA_SALGUEIROS,
-    limited: true,
+    event: true,
     description:
       "A walk through Quinta dos Salgueiros, which is under works to open fully to the public.",
     descriptionPt:
@@ -364,7 +365,7 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: VILLAR_D_ALLEN,
-    limited: true,
+    event: true,
     description:
       "A walk through Quinta de Villar d'Allen, which offers guided tours by appointment.",
     descriptionPt:
@@ -379,11 +380,40 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: PARQUE_BIOLOGICO,
-    limited: true,
+    event: true,
     description:
       "A walk through the Gaia Biological Park, a sanctuary full of birds, animals and plants, with paid entry and limited opening hours.",
     descriptionPt:
       "Um caminho pelo Parque Biológico de Gaia, um santuário cheio de pássaros, animais e plantas, com entrada paga e horários limitados.",
+  },
+  {
+    id: "blackberry-picking",
+    name: "Blackberry Picking",
+    namePt: "Apanha de Amoras",
+    area: "Gaia",
+    start: "General Torres metro station",
+    circular: true,
+    landmarks: [],
+    position: GENERAL_TORRES,
+    event: true,
+    description:
+      "Blackberry picking around Quebrantões, where the old railway line used to run.",
+    descriptionPt:
+      "Apanha de amoras na zona de Quebrantões, onde passava a antiga linha de comboio.",
+  },
+  {
+    id: "porto-open-house-2026",
+    name: "Porto Open House 2026",
+    area: "Porto",
+    start: "Campanhã metro station",
+    circular: true,
+    landmarks: [],
+    position: CAMPANHA,
+    event: true,
+    description:
+      "In this edition of Porto Open House we visited Quinta do Mitra, the Gato housing development, the Pires de Lima school, the rooftop of the STOP shopping centre, Quinta de São Gens, the Monchique Convent, the Abrigo dos Pequeninos and the M-ODU construction works.",
+    descriptionPt:
+      "Nesta edição do Porto Open House foi possível visitar a Quinta do Mitra, o empreendimento do Gato, a escola Pires de Lima, ir ao telhado do centro comercial STOP, a Quinta de São Gens, o Convento de Monchique, o Abrigo dos Pequeninos e as obras do M-ODU.",
   },
   {
     id: "leca-quinta-da-conceicao",
@@ -394,7 +424,6 @@ const allTrails: Trail[] = [
     circular: true,
     landmarks: [],
     position: QUINTA_CONCEICAO,
-    limited: true,
     description:
       "A walk through Quinta da Conceição in Leça and the Quinta de Santiago Museum, which has set opening hours.",
     descriptionPt:

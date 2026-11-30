@@ -20,9 +20,8 @@ export const ui = {
     end: "End",
     route: "Route",
     circular: "Circular",
-    limited: "Limited access",
-    limitedHint:
-      "Needs a booking or a ticket, or isn't always open to the public.",
+    walks: "Walks",
+    events: "Events",
     outer: "Outer trail",
     outerHint:
       "Beyond Porto's neighbouring municipalities, or takes more effort to reach by public transport.",
@@ -52,9 +51,8 @@ export const ui = {
     end: "Fim",
     route: "Percurso",
     circular: "Circular",
-    limited: "Acesso limitado",
-    limitedHint:
-      "Precisa de marcação ou de bilhete, ou nem sempre está aberto ao público.",
+    walks: "Caminhadas",
+    events: "Eventos",
     outer: "Trilho",
     outerHint:
       "Para lá dos concelhos vizinhos do Porto, ou a que se chega de transportes públicos com mais esforço.",

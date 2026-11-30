@@ -190,7 +190,7 @@ h2 {
   text-decoration: underline;
 }
 
-/* "Outer trail" and "Limited access" tags on a card and in a map popup. */
+/* "Outer trail" and "Circular" tags on a card and in a map popup. */
 /* Same size and type as the transport badges (.transport-badge in a card). */
 .trail-badge {
   display: inline-flex;
@@ -213,10 +213,6 @@ h2 {
 
 .outer-badge {
   background: #3a9a4a;
-}
-
-.limited-badge {
-  background: #e07b24;
 }
 
 /* Over the photo's top-right corner; clicks pass through to the photo. */
@@ -531,6 +527,41 @@ h2 {
 
 .trail-list {
   margin-top: 32px;
+}
+
+/* "Walks" and "Events" tabs, side by side; only the active one's trails show. */
+.list-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid var(--border);
+}
+
+.list-tab {
+  margin-bottom: -2px;
+  padding: 8px 16px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.list-tab:hover {
+  color: var(--text);
+}
+
+.list-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.list-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Location subsections (Porto, Matosinhos, ...) */
