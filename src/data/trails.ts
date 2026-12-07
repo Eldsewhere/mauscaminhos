@@ -47,9 +47,9 @@ export type Trail = {
   description?: string;
   /** Portuguese description; leave out to use the English one. */
   descriptionPt?: string;
-  /** Leave out until known; the card shows "—". */
+  /** Leave out until known; the card then shows no start line. */
   start?: string;
-  /** Where the trail ends; leave out for a circular trail. */
+  /** Where the trail ends; leave out for a circular trail, or when unknown (no end line is shown). */
   end?: string;
   circular?: boolean;
   landmarks: string[];
