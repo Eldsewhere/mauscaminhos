@@ -108,16 +108,18 @@ export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onV
         description={text.description}
         route={
           <>
-            <span className="viewer-stop">
-              {trail.circular ? <span className="trail-badge circular-badge">{t.circular}</span> : `${t.start}:`}
-              <TransportBadge operator={operatorOf(trail.start)} />
-              {text.start ?? '—'}
-            </span>
-            {!trail.circular && (
+            {(trail.start || trail.circular) && (
+              <span className="viewer-stop">
+                {trail.circular ? <span className="trail-badge circular-badge">{t.circular}</span> : `${t.start}:`}
+                <TransportBadge operator={operatorOf(trail.start)} />
+                {text.start}
+              </span>
+            )}
+            {!trail.circular && trail.end && (
               <span className="viewer-stop">
                 {`${t.end}:`}
                 <TransportBadge operator={operatorOf(trail.end)} />
-                {text.end ?? '—'}
+                {text.end}
               </span>
             )}
           </>
@@ -148,17 +150,21 @@ export function TrailCard({ trail, selected, onSelect, onShowOnMap, viewing, onV
         <div className="trail-body">
           <h4>{text.name}</h4>
           <dl>
-            <dt>{trail.circular ? <span className="trail-badge circular-badge">{t.circular}</span> : t.start}</dt>
-            <dd>
-              <TransportBadge operator={operatorOf(trail.start)} />
-              {text.start ?? '—'}
-            </dd>
-            {!trail.circular && (
+            {(trail.start || trail.circular) && (
+              <>
+                <dt>{trail.circular ? <span className="trail-badge circular-badge">{t.circular}</span> : t.start}</dt>
+                <dd>
+                  <TransportBadge operator={operatorOf(trail.start)} />
+                  {text.start}
+                </dd>
+              </>
+            )}
+            {!trail.circular && trail.end && (
               <>
                 <dt>{t.end}</dt>
                 <dd>
                   <TransportBadge operator={operatorOf(trail.end)} />
-                  {text.end ?? '—'}
+                  {text.end}
                 </dd>
               </>
             )}
