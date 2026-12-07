@@ -102,6 +102,7 @@ const BOAVISTA: [number, number] = [41.15897, -8.62927]; // Rotunda da Boavista 
 const ESMORIZ_STATION: [number, number] = [40.95785, -8.62714]; // Esmoriz train station, Ovar, near the Barrinha de Esmoriz boardwalks
 const VIZELA_STATION: [number, number] = [41.37909, -8.31237]; // Vizela train station, Caldas de Vizela
 const SALREU_STATION: [number, number] = [40.72886, -8.56487]; // Salreu train station, Estarreja, for the BioRia trails
+const HOSPITAL_SAO_JOAO: [number, number] = [41.18323, -8.60227]; // Hospital São João metro station, Asprela, Porto
 
 const allTrails: Trail[] = [
   {
@@ -342,6 +343,20 @@ const allTrails: Trail[] = [
       "We walk beside the Ribeira da Granja stream around Requesende and explore the places nearby.",
     descriptionPt:
       "Caminhámos ao lado da Ribeira da Granja, na zona de Requesende, e explorámos os locais à volta.",
+  },
+  {
+    id: "asprela-to-picoutos",
+    name: "From Asprela to Picoutos",
+    namePt: "Da Asprela aos Picoutos",
+    area: "Matosinhos",
+    start: "Hospital São João metro station",
+    end: "STCP 600 (Abel Salazar)",
+    landmarks: [],
+    position: HOSPITAL_SAO_JOAO,
+    description:
+      "We start in Asprela Park and walk to Picoutos Park, past farm fields and country lanes.",
+    descriptionPt:
+      "Começamos no Parque da Asprela e caminhamos até ao Parque dos Picoutos, passando por campos agrícolas e ruas rurais.",
   },
 
   // Events (listed in their own section, after the walks)
