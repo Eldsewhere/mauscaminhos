@@ -18,6 +18,7 @@ export const areas = [
   "Ovar",
   "Estarreja",
   "Vizela",
+  "Sever do Vouga",
 ] as const;
 
 export type Area = (typeof areas)[number];
@@ -36,6 +37,7 @@ export const AREA_COLORS: Record<Area, string> = {
   Ovar: "#3fa7d6",
   Estarreja: "#4f5bbf",
   Vizela: "#5a6f7a",
+  "Sever do Vouga": "#7a8f2e",
 };
 
 export type Trail = {
@@ -102,6 +104,7 @@ const BOAVISTA: [number, number] = [41.15897, -8.62927]; // Rotunda da Boavista 
 const ESMORIZ_STATION: [number, number] = [40.95785, -8.62714]; // Esmoriz train station, Ovar, near the Barrinha de Esmoriz boardwalks
 const VIZELA_STATION: [number, number] = [41.37909, -8.31237]; // Vizela train station, Caldas de Vizela
 const SALREU_STATION: [number, number] = [40.72886, -8.56487]; // Salreu train station, Estarreja, for the BioRia trails
+const POCO_DE_SANTIAGO: [number, number] = [40.69926, -8.3757]; // Ponte do Poço de Santiago, Pessegueiro do Vouga, Sever do Vouga
 const HOSPITAL_SAO_JOAO: [number, number] = [41.18323, -8.60227]; // Hospital São João metro station, Asprela, Porto
 
 const allTrails: Trail[] = [
@@ -487,6 +490,20 @@ const allTrails: Trail[] = [
       "We went back to the Uíma river at night to see the Christmas lights around Caldas de São Jorge.",
     descriptionPt:
       "Voltámos ao rio Uíma à noite para ver as luzes de Natal na zona das Caldas de São Jorge.",
+  },
+  {
+    id: "poco-de-santiago-lights",
+    name: "Lights of Poço de Santiago",
+    namePt: "Luzes do Poço de Santiago",
+    area: "Sever do Vouga",
+    landmarks: [],
+    position: POCO_DE_SANTIAGO,
+    outer: true,
+    event: true,
+    description:
+      "Christmas lights on the old Poço de Santiago bridge over the River Vouga, in Sever do Vouga, with a steam train of light.",
+    descriptionPt:
+      "Luzes de Natal na antiga ponte do Poço de Santiago, sobre o rio Vouga, em Sever do Vouga, com um comboio a vapor de luz.",
   },
   {
     id: "associacao-soalheira",
